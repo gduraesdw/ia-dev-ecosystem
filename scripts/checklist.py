@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""
+Validador de Checklist para Pull Requests.
+
+Este script valida se os itens obrigatórios do checklist estão marcados
+no corpo do Pull Request.
+"""
 import argparse
 import json
 import os
@@ -11,21 +17,25 @@ from jsonschema import validate, ValidationError
 
 
 def normalize(s: str) -> str:
+    """Normaliza uma string para comparação (minúsculas, sem caracteres especiais)."""
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
 
 
 def load_checklist(path: Path):
+    """Carrega o arquivo de configuração do checklist."""
     with path.open() as f:
         data = yaml.safe_load(f)
     return data
 
 
 def load_schema(schema_path: Path):
+    """Carrega o schema JSON para validação."""
     with schema_path.open() as f:
         return json.load(f)
 
 
 def parse_pr_body(event_path: str):
+    """Extrai o corpo do Pull Request a partir do evento do GitHub."""
     if not event_path or not os.path.exists(event_path):
         return ""
     with open(event_path) as f:
@@ -37,6 +47,7 @@ def parse_pr_body(event_path: str):
 
 
 def extract_checked_items(pr_body: str):
+    """Extrai os itens marcados como checados no corpo do PR."""
     checked = set()
     if not pr_body:
         return checked
@@ -49,6 +60,7 @@ def extract_checked_items(pr_body: str):
 
 
 def get_event_labels(event_path: str):
+    """Obtém as labels do Pull Request a partir do evento."""
     if not event_path or not os.path.exists(event_path):
         return []
     with open(event_path) as f:
@@ -57,25 +69,26 @@ def get_event_labels(event_path: str):
     if not pr:
         return []
     labels = pr.get("labels", [])
-    return [l.get("name","") for l in labels]
+    return [l.get("name", "") for l in labels]
 
 
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--path", required=True, help="Path to checklist yaml")
-    p.add_argument("--schema", default=".checklist.schema.json", help="Schema path")
-    p.add_argument("--require-label", default=None, help="Require a specific PR label (corporate mode)")
+    """Função principal do validador de checklist."""
+    p = argparse.ArgumentParser(description="Validador de checklist para Pull Requests")
+    p.add_argument("--path", required=True, help="Caminho para o arquivo YAML do checklist")
+    p.add_argument("--schema", default=".checklist.schema.json", help="Caminho para o schema")
+    p.add_argument("--require-label", default=None, help="Exigir uma label específica no PR (modo corporativo)")
     args = p.parse_args()
 
     checklist_path = Path(args.path)
     if not checklist_path.exists():
-        print(f"Checklist file not found: {checklist_path}")
+        print(f"Arquivo de checklist não encontrado: {checklist_path}")
         sys.exit(1)
 
     try:
         checklist = load_checklist(checklist_path)
     except Exception as e:
-        print(f"Failed to load checklist: {e}")
+        print(f"Falha ao carregar checklist: {e}")
         sys.exit(1)
 
     schema_path = Path(args.schema)
@@ -84,10 +97,10 @@ def main():
             schema = load_schema(schema_path)
             validate(instance=checklist, schema=schema)
         except ValidationError as ve:
-            print(f"Checklist schema validation failed: {ve}")
+            print(f"Validação do schema do checklist falhou: {ve}")
             sys.exit(2)
         except Exception as e:
-            print(f"Failed to validate schema: {e}")
+            print(f"Falha ao validar schema: {e}")
             sys.exit(2)
 
     event_path = os.environ.get("GITHUB_EVENT_PATH", "")
@@ -107,16 +120,16 @@ def main():
     if args.require_label:
         labels = get_event_labels(event_path)
         if args.require_label not in labels:
-            print(f"Missing required PR label: {args.require_label}")
+            print(f"Label obrigatória ausente no PR: {args.require_label}")
             sys.exit(3)
 
     if missing:
-        print("Checklist validation failed. Missing required checked items:")
+        print("Validação do checklist falhou. Itens obrigatórios não marcados:")
         for m in missing:
             print(f"- {m}")
         sys.exit(4)
 
-    print("Checklist validation passed.")
+    print("Validação do checklist concluída com sucesso.")
 
 
 if __name__ == '__main__':

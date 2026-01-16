@@ -1,9 +1,9 @@
-Corporate / Regulated version
+# Versão Corporativa / Regulada
 
-This folder documents additional controls for regulated environments.
+Esta pasta documenta controles adicionais para ambientes regulados.
 
-Recommended configuration changes:
+## Alterações de Configuração Recomendadas
 
-- Enforce `.github/workflows/checklist-corp.yml` in protected branches.
-- Require `compliance-approved` label to be applied by a compliance reviewer before merge.
-- Add additional automated scanners (SCA, secret scanning) as required by policy.
+- Force o uso de `.github/workflows/checklist-corp.yml` em branches protegidas.
+- Exija a aplicação da label `compliance-approved` por um revisor de compliance antes do merge.
+- Adicione scanners automatizados adicionais (SCA, escaneamento de secrets) conforme requerido pela política organizacional.

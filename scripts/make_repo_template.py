@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Mark a GitHub repository as a Template repository.
+"""
+Marcar repositório GitHub como Template.
 
-Usage:
+Uso:
   export GITHUB_TOKEN=ghp_...
-  python scripts/make_repo_template.py --owner myorg --repo myrepo
+  python scripts/make_repo_template.py --owner minha_org --repo meu_repo
 
-This script requires a personal access token with `repo` scope (or appropriate org permissions).
+Este script requer um token de acesso pessoal com escopo `repo`
+(ou permissões apropriadas da organização).
 """
 import argparse
 import os
@@ -14,6 +16,7 @@ import requests
 
 
 def make_template(owner: str, repo: str, token: str) -> int:
+    """Marca um repositório como template via API do GitHub."""
     url = f"https://api.github.com/repos/{owner}/{repo}"
     headers = {
         "Authorization": f"token {token}",
@@ -22,22 +25,23 @@ def make_template(owner: str, repo: str, token: str) -> int:
     payload = {"is_template": True}
     r = requests.patch(url, json=payload, headers=headers)
     if r.status_code in (200, 201):
-        print(f"Repository {owner}/{repo} marked as template.")
+        print(f"Repositório {owner}/{repo} marcado como template.")
         return 0
     else:
-        print(f"Failed to mark as template: {r.status_code} {r.text}")
+        print(f"Falha ao marcar como template: {r.status_code} {r.text}")
         return 2
 
 
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--owner", required=True, help="Repository owner (user or org)")
-    p.add_argument("--repo", required=True, help="Repository name")
+    """Função principal para marcar repositório como template."""
+    p = argparse.ArgumentParser(description="Marca um repositório GitHub como Template")
+    p.add_argument("--owner", required=True, help="Proprietário do repositório (usuário ou organização)")
+    p.add_argument("--repo", required=True, help="Nome do repositório")
     args = p.parse_args()
 
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or os.environ.get("REPO_TOKEN")
     if not token:
-        print("GITHUB_TOKEN or GH_TOKEN environment variable is required.")
+        print("Variável de ambiente GITHUB_TOKEN, GH_TOKEN ou REPO_TOKEN é obrigatória.")
         sys.exit(1)
 
     sys.exit(make_template(args.owner, args.repo, token))

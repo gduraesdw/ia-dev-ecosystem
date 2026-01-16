@@ -1,49 +1,49 @@
-# Checklist GitHub Action Template
+# Modelo de Ação GitHub para Checklist
 
-This repository provides a reusable GitHub Actions-based checklist validator and related tooling.
+Este repositório fornece um validador de checklist reutilizável baseado em GitHub Actions e ferramentas relacionadas.
 
-Quick start
+## Início Rápido
 
-1. Add secrets:
-   - `REPO_TEMPLATE_TOKEN` — personal token with permission to update repository settings (used by `make-template` workflow).
+1. Adicione os secrets necessários:
+   - `REPO_TEMPLATE_TOKEN` — token pessoal com permissão para atualizar configurações do repositório (usado pelo workflow `make-template`).
 
-2. Install dependencies locally:
+2. Instale as dependências localmente:
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-3. Run validator locally:
+3. Execute o validador localmente:
 ```bash
 python scripts/checklist.py --path .github/checklist.yaml
 ```
 
-4. Run docs validation locally:
+4. Execute a validação de documentação localmente:
 ```bash
 python scripts/validate_docs.py
 ```
 
-Workflows included
+## Workflows Incluídos
 
-- `.github/workflows/checklist.yml` — validates PR checklist presence.
-- `.github/workflows/checklist-comment.yml` — validates checklist and posts a comment to the PR.
-- `.github/workflows/checklist-corp.yml` — corporate workflow requiring `compliance-approved` label.
-- `.github/workflows/corp-extended.yml` — runs extra corporate checks (e.g., presence of `scans/security-scan-report.md`).
-- `.github/workflows/make-template.yml` — manual workflow to mark a repository as template (requires `REPO_TEMPLATE_TOKEN` secret).
-- `.github/workflows/tests.yml` — runs unit tests with `pytest` (added by this template).
+- `.github/workflows/checklist.yml` — valida a presença do checklist no PR.
+- `.github/workflows/checklist-comment.yml` — valida o checklist e posta um comentário no PR.
+- `.github/workflows/checklist-corp.yml` — workflow corporativo que requer a label `compliance-approved`.
+- `.github/workflows/corp-extended.yml` — executa verificações corporativas extras (ex: presença de `scans/security-scan-report.md`).
+- `.github/workflows/make-template.yml` — workflow manual para marcar um repositório como template (requer o secret `REPO_TEMPLATE_TOKEN`).
+- `.github/workflows/tests.yml` — executa testes unitários com `pytest` (adicionado por este template).
 
-Security
+## Segurança
 
-- Never paste tokens or secrets into chat or code. Use GitHub Secrets or the `gh` CLI to set repository secrets.
-- The repository workflows assume the default `GITHUB_TOKEN` for commenting and other permitted operations.
+- Nunca cole tokens ou secrets em chat ou código. Use GitHub Secrets ou a CLI `gh` para configurar secrets do repositório.
+- Os workflows do repositório assumem o uso do `GITHUB_TOKEN` padrão para comentários e outras operações permitidas.
 
-Customization
+## Personalização
 
-- Edit `.github/checklist.yaml` to change checklist items.
-- Extend `scripts/corp_checks.py` to add organization-specific controls.
+- Edite `.github/checklist.yaml` para alterar os itens do checklist.
+- Estenda `scripts/corp_checks.py` para adicionar controles específicos da organização.
 
-Support
+## Suporte
 
-If you want I can also open a PR that demonstrates the full flow or add more automated scanners to the corporate profile.
+Se desejar, também posso abrir um PR que demonstra o fluxo completo ou adicionar mais scanners automatizados ao perfil corporativo.
 # IA-Oriented Development Ecosystem
 
 Este repositório define um **ecossistema completo de desenvolvimento de software orientado por IA**,

@@ -1,10 +1,10 @@
-Checklist Action Template
+# Modelo de Ação para Checklist
 
-How to use this template:
+## Como usar este modelo:
 
-- The project includes a checklist configuration at `.github/checklist.yaml`.
-- When opening a PR include the checklist section (see `.github/PULL_REQUEST_TEMPLATE.md`).
-- The workflow `.github/workflows/checklist.yml` will validate that required items are checked in the PR body.
-- For corporate/regulatory usage, use the workflow `.github/workflows/checklist-corp.yml` which requires the `compliance-approved` label on the PR.
+- O projeto inclui uma configuração de checklist em `.github/checklist.yaml`.
+- Ao abrir um PR, inclua a seção de checklist (veja `.github/PULL_REQUEST_TEMPLATE.md`).
+- O workflow `.github/workflows/checklist.yml` validará se os itens obrigatórios estão marcados no corpo do PR.
+- Para uso corporativo/regulatório, utilize o workflow `.github/workflows/checklist-corp.yml` que requer a label `compliance-approved` no PR.
 
-Customize `.github/checklist.yaml` to add or remove items.
+Personalize `.github/checklist.yaml` para adicionar ou remover itens.

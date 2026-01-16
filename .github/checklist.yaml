@@ -1,11 +1,11 @@
-title: Pull Request checklist
+title: Checklist de Solicitação de Pull Request
 items:
   - id: tests
-    label: Run tests
+    label: Executar testes
     required: true
   - id: lint
-    label: Run linters
+    label: Executar linters
     required: true
   - id: docs
-    label: Docs updated
+    label: Documentação atualizada
     required: false

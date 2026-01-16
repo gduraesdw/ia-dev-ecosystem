@@ -1,4 +1,4 @@
-name: Checklist validation (Corporate)
+name: Validação de checklist (Corporativo)
 
 on:
   pull_request:
@@ -10,15 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
+      - name: Configurar Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.10'
-      - name: Install dependencies
+      - name: Instalar dependências
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Run corporate checklist validator (requires label `compliance-approved`)
+      - name: Executar validador corporativo de checklist (requer label `compliance-approved`)
         env:
           GITHUB_EVENT_PATH: ${{ github.event_path }}
         run: |

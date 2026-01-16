@@ -1,11 +1,11 @@
-## Description
+## Descrição
 
-Describe the change and why it is needed.
+Descreva a mudança e por que ela é necessária.
 
 ## Checklist
 
-- [ ] Run tests
-- [ ] Run linters
-- [ ] Docs updated (if needed)
+- [ ] Executar testes
+- [ ] Executar linters
+- [ ] Documentação atualizada (se necessário)
 
-Include any relevant notes for reviewers.
+Inclua notas relevantes para os revisores.
