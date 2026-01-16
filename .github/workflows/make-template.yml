@@ -1,0 +1,30 @@
+name: Make repository a Template
+
+on:
+  workflow_dispatch:
+    inputs:
+      owner:
+        description: 'Repository owner (user or org)'
+        required: true
+      repo:
+        description: 'Repository name'
+        required: true
+
+jobs:
+  make-template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Mark repository as template
+        env:
+          REPO_TOKEN: ${{ secrets.REPO_TEMPLATE_TOKEN }}
+        run: |
+          python scripts/make_repo_template.py --owner "${{ github.event.inputs.owner }}" --repo "${{ github.event.inputs.repo }}"
